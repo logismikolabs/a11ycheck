@@ -1,0 +1,62 @@
+{
+  "name": "a11ycheck",
+  "version": "0.1.0",
+  "description": "Accessibility regression gate for web apps: crawl pages with Playwright, run zero-key local checks (contrast, labels, alt text, heading order, focus order, target sizes), save a baseline, and fail only on new violations.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "a11ycheck": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run typecheck && npm run typecheck:tests && npm run build && npm test",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck:tests": "tsc -p tsconfig.test.json"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "contrast",
+    "playwright",
+    "crawler",
+    "regression-testing",
+    "ci",
+    "cli",
+    "typescript"
+  ],
+  "author": "logismikolabs <logismikolabs@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/logismikolabs/a11ycheck#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logismikolabs/a11ycheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/logismikolabs/a11ycheck/issues"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
