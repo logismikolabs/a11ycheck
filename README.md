@@ -1,6 +1,28 @@
+<p align="center">
+  <img src="./assets/social-preview.svg" alt="a11ycheck by Logismiko Labs: accessibility regression gate for web apps" width="100%" />
+</p>
+
 # a11ycheck
 
 > Accessibility regression gate for web apps: crawl pages with Playwright, run zero-key local checks (contrast, labels, alt text, heading order, focus order, target sizes), save a baseline, and fail only on new violations.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7.0" />
+  <img src="https://img.shields.io/badge/Playwright-1.66-2EAD33?logo=playwright&logoColor=white" alt="Playwright 1.66" />
+  <img src="https://img.shields.io/badge/Checks-12-0D9488" alt="12 checks" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node.js >= 20" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
+  <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
+  <a href="https://github.com/logismikolabs/a11ycheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/a11ycheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://github.com/logismikolabs/a11ycheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/a11ycheck" alt="Latest release" /></a>
+</p>
+
+<p align="center">
+  <a href="https://logismikolabs.github.io/a11ycheck/"><img src="https://img.shields.io/badge/Documentation-334155?style=for-the-badge" alt="Documentation" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-0F766E?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="#rules"><img src="https://img.shields.io/badge/Rules-334155?style=for-the-badge" alt="Rules" /></a>
+  <a href="#library"><img src="https://img.shields.io/badge/Library-334155?style=for-the-badge" alt="Library" /></a>
+</p>
 
 `a11ycheck` is a TypeScript CLI and library for stopping accessibility regressions in CI without adding a paid service or a large rules engine. It crawls same-origin pages of a running app with headless Chromium, runs twelve local checks inside the page, stores known violations in a baseline file, and exits non-zero only when a page introduces a new violation.
 
@@ -21,14 +43,23 @@
 | `contrast` | Text contrast meets WCAG AA: 4.5:1, or 3:1 for large text (24px, or 18.66px bold) |
 | `target-size` | Interactive targets are at least 24 by 24 CSS pixels, except inline links |
 
-## Install and run from source
+## Installation
+
+Install directly from the latest GitHub Release (no npm registry or auth required; Playwright comes from the npm registry):
+
+```bash
+npm install https://github.com/logismikolabs/a11ycheck/releases/download/v0.1.0/a11ycheck-0.1.0.tgz
+npx playwright install chromium
+```
+
+Or run directly from source:
 
 ```bash
 git clone https://github.com/logismikolabs/a11ycheck.git
 cd a11ycheck
 npm install
-npm run build
 npx playwright install chromium
+npm run build
 node dist/cli.js --help
 ```
 
@@ -85,6 +116,12 @@ Exports: `auditSite`, `pageAudit` (the in-page function), `RULES`, `normalizePag
 - **`placeholder` is not accepted as a label.** A control with only a placeholder is reported.
 - **Rule ids are stable** and can be ignored with `--ignore-rule` when a finding is intentional.
 
+## Ecosystem
+
+- [Documentation site](https://logismikolabs.github.io/a11ycheck/): features, workflow, and quick start.
+- Writing: [Visual QA with screencheck](https://logismikolabs.com/writing/visual-qa-with-screencheck.html) and [Visual testing dark mode](https://logismikolabs.com/writing/visual-testing-dark-mode.html).
+- [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+
 ## Development
 
 ```bash
@@ -94,6 +131,21 @@ npm run build
 npm test
 ```
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for release history.
+
 ## License
 
-[MIT](./LICENSE) Copyright (c) 2026 [logismikolabs](https://github.com/logismikolabs)
+MIT © [logismikolabs](https://github.com/logismikolabs)
+
+---
+
+<p align="center">
+  <a href="https://github.com/logismikolabs">
+    <img src="./assets/logismikolabs.jpg" alt="Logismiko Labs: Measured tools for shipping software." width="560" />
+  </a>
+</p>
+<p align="center">
+  Built and maintained by <a href="https://github.com/logismikolabs"><strong>Logismiko Labs</strong></a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+</p>

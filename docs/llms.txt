@@ -1,0 +1,18 @@
+# a11ycheck
+
+> Accessibility regression gate for web apps: crawl pages with Playwright, run twelve local accessibility checks, save a baseline, and fail only on new violations.
+
+- Repository: https://github.com/logismikolabs/a11ycheck
+- Documentation: https://logismikolabs.github.io/a11ycheck/
+- Releases: https://github.com/logismikolabs/a11ycheck/releases
+- Maintainer: Logismiko Labs (https://logismikolabs.github.io/)
+
+## Install
+
+npm install https://github.com/logismikolabs/a11ycheck/releases/download/v0.1.0/a11ycheck-0.1.0.tgz
+npx playwright install chromium
+
+## Quick CLI Usage
+
+npx a11ycheck audit http://localhost:3000/ --baseline .a11ycheck/baseline.json --report a11ycheck.md
+npx a11ycheck rules
