@@ -48,7 +48,20 @@ function parseViewport(value: string | undefined): { width: number; height: numb
   if (!value) return { width: 1280, height: 800 };
   const match = /^(\d+)x(\d+)$/i.exec(value.trim());
   if (!match) throw new Error(`--viewport must be written as WIDTHxHEIGHT (got ${value})`);
-  return { width: Number(match[1]), height: Number(match[2]) };
+  const width = Number(match[1]);
+  const height = Number(match[2]);
+  if (width < 1 || height < 1) {
+    throw new Error(`--viewport width and height must be positive (got ${value})`);
+  }
+  return { width, height };
+}
+
+function positiveIntegerFlag(value: number | undefined, fallback: number, label: string): number {
+  if (value === undefined) return fallback;
+  if (!Number.isInteger(value) || value < 1) {
+    throw new Error(`${label} must be a positive integer (got ${value})`);
+  }
+  return value;
 }
 
 export async function main(argv: string[]): Promise<number> {
@@ -81,9 +94,14 @@ export async function main(argv: string[]): Promise<number> {
     throw new Error(`Only http and https URLs can be audited (got ${parsedUrl.protocol})`);
   }
 
-  const maxPages = numberFlag(flags, 'max-pages') ?? 25;
-  const timeoutMs = numberFlag(flags, 'timeout') ?? 15000;
+  const maxPages = positiveIntegerFlag(numberFlag(flags, 'max-pages'), 25, '--max-pages');
+  const timeoutMs = positiveIntegerFlag(numberFlag(flags, 'timeout'), 15000, '--timeout');
   const ignoreRules = listFlag(flags, 'ignore-rule');
+  const knownRules = new Set(RULES.map((rule) => rule.id));
+  const unknownRules = ignoreRules.filter((id) => !knownRules.has(id));
+  if (unknownRules.length > 0) {
+    throw new Error(`Unknown rule id${unknownRules.length > 1 ? 's' : ''} for --ignore-rule: ${unknownRules.join(', ')}`);
+  }
 
   const audit = await auditSite({
     startUrl: parsedUrl.href,

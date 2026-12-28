@@ -4,7 +4,7 @@
 
 # a11ycheck
 
-> Accessibility regression gate for web apps: crawl pages with Playwright, run zero-key local checks (contrast, labels, alt text, heading order, focus order, target sizes), save a baseline, and fail only on new violations.
+> Accessibility regression gate for web apps: crawl pages with Playwright, run zero-key local checks (contrast, labels, alt text, heading order, positive tabindex, target sizes), save a baseline, and fail only on new violations.
 
 <p align="center">
   <img src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7.0" />
@@ -14,6 +14,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
   <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
   <a href="https://github.com/logismikolabs/a11ycheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/a11ycheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@logismikolabs/a11ycheck"><img src="https://img.shields.io/npm/v/@logismikolabs/a11ycheck?label=npm" alt="npm version" /></a>
   <a href="https://github.com/logismikolabs/a11ycheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/a11ycheck" alt="Latest release" /></a>
 </p>
 
