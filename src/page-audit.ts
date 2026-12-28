@@ -117,11 +117,14 @@ export function pageAudit(): RawViolation[] {
     const parts: string[] = [];
     let current: Element | null = el;
     while (current && current !== document.body && current !== document.documentElement) {
-      const parent = current.parentElement;
+      const parent: Element | null = current.parentElement;
       if (!parent) break;
-      const tag = current.tagName.toLowerCase();
-      const sameTag = Array.from(parent.children).filter((child) => child.tagName === current!.tagName);
-      const index = sameTag.indexOf(current) + 1;
+      const node: Element = current;
+      const tag = node.tagName.toLowerCase();
+      const sameTag: Element[] = Array.from(parent.children).filter(
+        (child: Element) => child.tagName === node.tagName,
+      );
+      const index = sameTag.indexOf(node) + 1;
       const segment = sameTag.length > 1 ? `${tag}:nth-of-type(${index})` : tag;
       if (parent.id) {
         parts.unshift(`#${parent.id} > ${segment}`);
