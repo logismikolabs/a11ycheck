@@ -7,7 +7,7 @@ import { buildBaseline, diffBaseline, flattenAudit, loadBaseline, saveBaseline }
 import type { BaselineDiff } from './baseline.js';
 import { auditSite } from './crawl.js';
 import { RULES } from './page-audit.js';
-import { formatMarkdown, formatText } from './report.js';
+import { formatHtml, formatMarkdown, formatText } from './report.js';
 
 const USAGE = `a11ycheck <command> [options]
 
@@ -23,6 +23,7 @@ audit options:
   --timeout <ms>           Per-page navigation timeout (default: 15000)
   --ignore-rule <id>       Rule id to leave out of the report (repeatable)
   --report <file>          Write a Markdown report
+  --html <file>            Write a self-contained HTML report
   --json <file>            Write machine-readable results
   --fail-on <mode>         new (default) or any
   --help                   Show this help
@@ -38,6 +39,7 @@ const SPEC: Record<string, FlagKind> = {
   timeout: 'string',
   'ignore-rule': 'list',
   report: 'string',
+  html: 'string',
   json: 'string',
   'fail-on': 'string',
 };
@@ -120,6 +122,11 @@ export async function main(argv: string[]): Promise<number> {
   if (reportFile) {
     await writeFile(resolve(process.cwd(), reportFile), formatMarkdown(reportInput), 'utf8');
     console.log(`report written to ${reportFile}`);
+  }
+  const htmlFile = stringFlag(flags, 'html');
+  if (htmlFile) {
+    await writeFile(resolve(process.cwd(), htmlFile), formatHtml(reportInput), 'utf8');
+    console.log(`HTML report written to ${htmlFile}`);
   }
   const jsonFile = stringFlag(flags, 'json');
   if (jsonFile) {

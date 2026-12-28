@@ -57,7 +57,7 @@
             <a class="btn btn-ghost" href="https://github.com/logismikolabs/a11ycheck">View Source</a>
           </div>
           <div class="install-box">
-            <code id="install-cmd">npm install https://github.com/logismikolabs/a11ycheck/releases/download/v0.1.0/a11ycheck-0.1.0.tgz</code>
+            <code id="install-cmd">npm install -D @logismikolabs/a11ycheck</code>
             <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
           </div>
         </div>
@@ -92,7 +92,7 @@
           </article>
           <article class="feature-card">
             <h3>Reports</h3>
-            <p>Terminal summary, Markdown report, and JSON results, including violations fixed since the baseline.</p>
+            <p>Terminal summary, Markdown report, a self-contained HTML report for sharing, and JSON results, including violations fixed since the baseline.</p>
           </article>
           <article class="feature-card">
             <h3>Zero Keys</h3>
@@ -127,7 +127,7 @@
           <article class="pipe-step">
             <span class="pipe-num">Step 4</span>
             <h3>Report</h3>
-            <p>Text, Markdown, and JSON output, with exit code 1 when new violations exist.</p>
+            <p>Text, Markdown, HTML, and JSON output, with exit code 1 when new violations exist.</p>
           </article>
         </div>
       </div>
@@ -155,7 +155,7 @@ node dist/cli.js audit http://localhost:3000/ --baseline .a11ycheck/baseline.jso
             <span>TypeScript</span>
             <span>API</span>
           </div>
-          <pre><code>import { auditSite, diffBaseline, flattenAudit } from 'a11ycheck';
+          <pre><code>import { auditSite, diffBaseline, flattenAudit } from '@logismikolabs/a11ycheck';
 
 const audit = await auditSite({ startUrl: 'http://localhost:3000/', maxPages: 10 });
 const diff = diffBaseline(previousBaseline, flattenAudit(audit));

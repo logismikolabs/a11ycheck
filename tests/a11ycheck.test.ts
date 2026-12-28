@@ -3,7 +3,7 @@ import { buildBaseline, countByRule, diffBaseline, flattenAudit, violationKey } 
 import type { AuditResult } from '../src/crawl.js';
 import { normalizePageUrl, sameOriginLinks } from '../src/links.js';
 import { RULES } from '../src/page-audit.js';
-import { formatMarkdown, formatText, violationsByPage } from '../src/report.js';
+import { formatHtml, formatMarkdown, formatText, violationsByPage } from '../src/report.js';
 
 function violation(rule: string, selector: string, message = 'message') {
   return { rule, selector, html: `<div id="${selector}">`, message };
@@ -101,5 +101,26 @@ describe('rules and reports', () => {
     expect(markdown).toContain('## New violations');
     expect(markdown).toContain('`contrast`');
     expect(markdown).toContain('## Fixed since baseline');
+  });
+
+  it('renders a self-contained HTML report and escapes content', () => {
+    const baseline = buildBaseline(
+      auditOf([{ url: 'https://app.test/', violations: [violation('label', 'input')] }]),
+      '2026-01-01T00:00:00.000Z',
+    );
+    const current = auditOf([
+      { url: 'https://app.test/', violations: [violation('contrast', 'p', '<script>alert(1)</script>')] },
+    ]);
+    const diff = diffBaseline(baseline, flattenAudit(current));
+    const html = formatHtml({ startUrl: 'https://app.test/', pages: current.pages, diff });
+
+    expect(html.startsWith('<!DOCTYPE html>')).toBe(true);
+    expect(html).toContain('Accessibility audit report');
+    expect(html).toContain('<strong>1</strong><span>pages checked</span>');
+    expect(html).toContain('<strong>1</strong><span>new since baseline</span>');
+    expect(html).toContain('<strong>1</strong><span>fixed since baseline</span>');
+    expect(html).toContain('Text contrast must meet WCAG AA');
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(html).not.toContain('<script>alert(1)</script>');
   });
 });

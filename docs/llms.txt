@@ -9,7 +9,7 @@
 
 ## Install
 
-npm install https://github.com/logismikolabs/a11ycheck/releases/download/v0.1.0/a11ycheck-0.1.0.tgz
+npm install -D @logismikolabs/a11ycheck
 npx playwright install chromium
 
 ## Quick CLI Usage

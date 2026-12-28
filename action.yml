@@ -1,0 +1,27 @@
+name: 'a11ycheck'
+description: 'Accessibility regression gate: crawl pages with Playwright and fail CI only on new violations against a baseline'
+author: 'Logismiko Labs'
+branding:
+  icon: 'eye'
+  color: 'teal'
+
+inputs:
+  args:
+    description: 'Arguments passed to the a11ycheck CLI'
+    required: false
+    default: 'audit'
+  version:
+    description: 'Version of @logismikolabs/a11ycheck to run'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install Chromium
+      shell: bash
+      run: npx --yes playwright install --with-deps chromium
+
+    - name: Run a11ycheck
+      shell: bash
+      run: npx --yes @logismikolabs/a11ycheck@${{ inputs.version }} ${{ inputs.args }}

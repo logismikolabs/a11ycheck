@@ -1,5 +1,8 @@
 {
-  "name": "a11ycheck",
+  "name": "@logismikolabs/a11ycheck",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.0",
   "description": "Accessibility regression gate for web apps: crawl pages with Playwright, run zero-key local checks (contrast, labels, alt text, heading order, focus order, target sizes), save a baseline, and fail only on new violations.",
   "type": "module",

@@ -45,11 +45,17 @@
 
 ## Installation
 
-Install directly from the latest GitHub Release (no npm registry or auth required; Playwright comes from the npm registry):
+Install from npm (Playwright comes from the npm registry), then install Chromium once:
 
 ```bash
-npm install https://github.com/logismikolabs/a11ycheck/releases/download/v0.1.0/a11ycheck-0.1.0.tgz
+npm install -D @logismikolabs/a11ycheck
 npx playwright install chromium
+```
+
+Or run it without installing it first:
+
+```bash
+npx @logismikolabs/a11ycheck --help
 ```
 
 Or run directly from source:
@@ -64,6 +70,16 @@ node dist/cli.js --help
 ```
 
 The package publishes an `a11ycheck` bin when installed. Chromium is needed only for the `audit` command; the library's pure helpers have no browser dependency.
+
+## GitHub Actions
+
+```yaml
+- uses: logismikolabs/a11ycheck@v0.1.0
+  with:
+    args: audit http://localhost:3000/ --baseline .a11ycheck/baseline.json --report a11ycheck.md
+```
+
+The action installs Chromium before it runs. `args` is passed straight to the `a11ycheck` CLI, and `version` selects the npm release to run (default `latest`).
 
 ## Quick start
 
@@ -87,6 +103,7 @@ Options:
 | `--timeout <ms>` | `15000` | Per-page navigation timeout |
 | `--ignore-rule <id>` | none | Leave a rule out of the report (repeatable) |
 | `--report <file>` | none | Write a Markdown report |
+| `--html <file>` | none | Write a self-contained HTML report for sharing or printing |
 | `--json <file>` | none | Write machine-readable pages and diff |
 | `--fail-on new\|any` | `new` | Fail on new violations only, or on any violation |
 
@@ -97,7 +114,7 @@ A violation's identity in the baseline is the page URL plus rule id plus CSS sel
 ## Library
 
 ```ts
-import { auditSite, buildBaseline, diffBaseline, flattenAudit } from 'a11ycheck';
+import { auditSite, buildBaseline, diffBaseline, flattenAudit } from '@logismikolabs/a11ycheck';
 
 const audit = await auditSite({ startUrl: 'http://localhost:3000/', maxPages: 10 });
 const diff = diffBaseline(previousBaseline, flattenAudit(audit));
