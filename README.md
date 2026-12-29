@@ -139,6 +139,7 @@ Exports: `auditSite`, `pageAudit` (the in-page function), `RULES`, `normalizePag
 - [Documentation site](https://logismikolabs.github.io/a11ycheck/): features, workflow, and quick start.
 - Writing: [Visual QA with screencheck](https://logismikolabs.com/writing/visual-qa-with-screencheck.html) and [Visual testing dark mode](https://logismikolabs.com/writing/visual-testing-dark-mode.html).
 - [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+- Need help fixing what these checks find? See [Logismiko Labs services](https://logismikolabs.com/#services).
 
 ## Development
 
